@@ -1,0 +1,21 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PageController;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "web" middleware group. Make something great!
+|
+*/
+
+Route::get('/', [PageController::class,'dashboard'])->name('dashboard');
+Route::get('/employees', [PageController::class,'employees'])->name('employees.index');
+Route::get('/departments', [PageController::class,'departments'])->name('departments.index');
+Route::get('/attendance', [PageController::class,'attendance'])->name('attendance.index');
+Route::get('/logs', [PageController::class,'logs'])->name('logs.index');
