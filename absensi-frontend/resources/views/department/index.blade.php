@@ -106,6 +106,8 @@ flatpickr('.timepicker', {
 const table = $('#tblDep').DataTable({
     processing: true,
     serverSide: true,
+    pageLength: 5,  // Set default length
+    lengthMenu: [[5, 10, 25, 50, 100], [5, 10, 25, 50, 100]],  // Opsi length
     ajax: {
         url: backend + '/api/departements',
         type: 'GET',

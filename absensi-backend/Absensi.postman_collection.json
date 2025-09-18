@@ -1,0 +1,164 @@
+{
+  "info": {
+    "name": "Sistem Absensi API",
+    "_postman_id": "12345678-90ab-cdef-1234-567890abcdef",
+    "description": "Collection untuk testing API Sistem Absensi (Departemen, Employees, Attendance, Logs)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Departements",
+      "item": [
+        {
+          "name": "Get All Departements",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/departements"
+          }
+        },
+        {
+          "name": "Create Departement",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"departement_name\": \"IT Support\",\n  \"max_clock_in_time\": \"09:00:00\",\n  \"max_clock_out_time\": \"18:00:00\"\n}"
+            },
+            "url": "{{base_url}}/departements"
+          }
+        },
+        {
+          "name": "Get Departement by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/departements/1"
+          }
+        },
+        {
+          "name": "Update Departement",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"departement_name\": \"Finance Updated\",\n  \"max_clock_in_time\": \"08:45:00\",\n  \"max_clock_out_time\": \"17:30:00\"\n}"
+            },
+            "url": "{{base_url}}/departements/1"
+          }
+        },
+        {
+          "name": "Delete Departement",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/departements/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "item": [
+        {
+          "name": "Get All Employees",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/employees"
+          }
+        },
+        {
+          "name": "Search Employees",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/employees/search?query=Budi"
+          }
+        },
+        {
+          "name": "Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Budi Santoso\",\n  \"email\": \"budi@example.com\",\n  \"department_id\": 1\n}"
+            },
+            "url": "{{base_url}}/employees"
+          }
+        },
+        {
+          "name": "Get Employee by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/employees/1"
+          }
+        },
+        {
+          "name": "Update Employee",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Budi Santoso Updated\",\n  \"email\": \"budi.updated@example.com\",\n  \"department_id\": 2\n}"
+            },
+            "url": "{{base_url}}/employees/1"
+          }
+        },
+        {
+          "name": "Delete Employee",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/employees/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attendance",
+      "item": [
+        {
+          "name": "Clock In",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employee_id\": 1\n}"
+            },
+            "url": "{{base_url}}/attendance/clock-in"
+          }
+        },
+        {
+          "name": "Clock Out",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employee_id\": 1\n}"
+            },
+            "url": "{{base_url}}/attendance/clock-out"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Logs",
+      "item": [
+        {
+          "name": "Get All Logs",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/logs"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000/api" }
+  ]
+}

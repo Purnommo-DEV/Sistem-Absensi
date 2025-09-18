@@ -17,29 +17,34 @@ class DepartementController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
+        $recordsTotal = Department::count();
+
         $query = Department::query();
 
         // Handle search
-        if ($request->has('search') && $request->search['value']) {
-            $search = $request->search['value'];
-            $query->where('departement_name', 'like', "%{$search}%");
+        $searchValue = $request->input('search.value');
+        if ($searchValue) {
+            $query->where('departement_name', 'like', "%{$searchValue}%");
         }
 
-        // Handle sorting
+        $recordsFiltered = $query->count();
+
         if ($request->has('order')) {
-            $column = $request->columns[$request->order[0]['column']]['data'];
+            $columnIndex = $request->order[0]['column'];
+            $column = $request->columns[$columnIndex]['data'];
             $direction = $request->order[0]['dir'];
             $query->orderBy($column, $direction);
         }
 
-        // Paginate results
-        $data = $query->paginate($request->input('length', 50));
+        $start = $request->input('start', 0);
+        $length = $request->input('length', 50);
+        $data = $query->skip($start)->take($length)->get();
 
         return response()->json([
             'draw' => (int) $request->input('draw'),
-            'recordsTotal' => $data->total(),
-            'recordsFiltered' => $data->total(),
-            'data' => $data->items(),
+            'recordsTotal' => $recordsTotal,
+            'recordsFiltered' => $recordsFiltered,
+            'data' => $data,
         ]);
     }
 

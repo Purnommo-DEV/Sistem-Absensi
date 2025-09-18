@@ -116,6 +116,36 @@ function showSuccess(message) {
     });
 }
 
+// Fungsi untuk validasi employee_id dan update nama
+function validateAndUpdateName(inputId, nameId) {
+    const employeeId = $(`#${inputId}`).val();
+    if (employeeId) {
+        $.ajax({
+            url: `${backend}/api/employees/search?q=${employeeId}`,
+            method: 'GET',
+            dataType: 'json',
+            success: function(res) {
+                const employee = res.data.find(emp => emp.employee_id === employeeId);
+                if (employee) {
+                    $(`#${nameId}`).val(employee.name);
+                } else {
+                    $(`#${inputId}`).val('');
+                    $(`#${nameId}`).val('');
+                    showError('Employee ID tidak valid. Silakan pilih dari daftar.');
+                }
+            },
+            error: function(xhr) {
+                $(`#${inputId}`).val('');
+                $(`#${nameId}`).val('');
+                showError('Gagal memvalidasi Employee ID.');
+            }
+        });
+    } else {
+        $(`#${nameId}`).val('');
+    }
+}
+
+// Autocomplete untuk Absen Masuk
 $('#in_employee_id').autocomplete({
     source: function(request, response) {
         $.ajax({
@@ -142,8 +172,12 @@ $('#in_employee_id').autocomplete({
         $('#in_employee_name').val(ui.item.name);
         return false;
     }
+}).on('change', function() {
+    // Validasi saat input berubah (misal diketik manual)
+    validateAndUpdateName('in_employee_id', 'in_employee_name');
 });
 
+// Autocomplete untuk Absen Keluar
 $('#out_employee_id').autocomplete({
     source: function(request, response) {
         $.ajax({
@@ -170,6 +204,9 @@ $('#out_employee_id').autocomplete({
         $('#out_employee_name').val(ui.item.name);
         return false;
     }
+}).on('change', function() {
+    // Validasi saat input berubah (misal diketik manual)
+    validateAndUpdateName('out_employee_id', 'out_employee_name');
 });
 
 $('#btnClockIn').click(function() {

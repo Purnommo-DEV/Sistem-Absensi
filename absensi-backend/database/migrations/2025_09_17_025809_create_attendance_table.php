@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('employee_id', 50);
             $table->string('attendance_id', 100)->unique();
-            $table->date('date'); // date of attendance, to ensure one per day
+            $table->date('date');
             $table->timestamp('clock_in')->nullable();
             $table->timestamp('clock_out')->nullable();
             $table->timestamps();

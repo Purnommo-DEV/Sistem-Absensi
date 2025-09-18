@@ -87,6 +87,8 @@ const backend = window.backendUrl;
 const table = $('#tblEmployees').DataTable({
     processing: true,
     serverSide: true,
+    pageLength: 5,
+    lengthMenu: [[5, 10, 25, 50, 100], [5, 10, 25, 50, 100]],
     ajax: {
         url: backend + '/api/employees',
         type: 'GET',

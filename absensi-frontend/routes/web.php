@@ -13,8 +13,10 @@ use App\Http\Controllers\PageController;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
+Route::get('/', function () {
+    return view('dashboard');
+})->name('dashboard');
 
-Route::get('/', [PageController::class,'dashboard'])->name('dashboard');
 Route::get('/employees', [PageController::class,'employees'])->name('employees.index');
 Route::get('/departments', [PageController::class,'departments'])->name('departments.index');
 Route::get('/attendance', [PageController::class,'attendance'])->name('attendance.index');

@@ -12,24 +12,30 @@ class EmployeeController extends Controller
 {
     public function index(Request $request)
     {
+        $recordsTotal = Employee::count();
+
         $query = Employee::with('departement');
         
         // Pencarian
-        if ($request->has('search') && $request->search['value']) {
-            $search = $request->search['value'];
-            $query->where(function ($q) use ($search) {
-                $q->where('employee_id', 'like', "%{$search}%")
-                  ->orWhere('name', 'like', "%{$search}%")
-                  ->orWhereHas('departement', function ($q) use ($search) {
-                      $q->where('departement_name', 'like', "%{$search}%");
+        $searchValue = $request->input('search.value');
+        if ($searchValue) {
+            $query->where(function ($q) use ($searchValue) {
+                $q->where('employee_id', 'like', "%{$searchValue}%")
+                  ->orWhere('name', 'like', "%{$searchValue}%")
+                  ->orWhereHas('departement', function ($q) use ($searchValue) {
+                      $q->where('departement_name', 'like', "%{$searchValue}%");
                   });
             });
         }
 
+        $recordsFiltered = $query->count();
+
         // Urutan
         if ($request->has('order')) {
-            $column = $request->columns[$request->order[0]['column']]['data'];
+            $columnIndex = $request->order[0]['column'];
+            $column = $request->columns[$columnIndex]['data'];
             $direction = $request->order[0]['dir'];
+            
             if ($column === 'departement.departement_name') {
                 $query->join('departement', 'employee.departement_id', '=', 'departement.id')
                       ->orderBy('departement.departement_name', $direction);
@@ -38,13 +44,15 @@ class EmployeeController extends Controller
             }
         }
 
-        $data = $query->paginate($request->input('length', 50));
+        $start = $request->input('start', 0);
+        $length = $request->input('length', 50);
+        $data = $query->skip($start)->take($length)->get();
 
         return response()->json([
             'draw' => (int) $request->input('draw'),
-            'recordsTotal' => $data->total(),
-            'recordsFiltered' => $data->total(),
-            'data' => $data->items()
+            'recordsTotal' => $recordsTotal,
+            'recordsFiltered' => $recordsFiltered,
+            'data' => $data
         ]);
     }
 

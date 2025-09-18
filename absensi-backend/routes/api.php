@@ -13,9 +13,8 @@ Route::apiResource('employees', EmployeeController::class);
 
 // Attendance endpoints
 Route::post('attendance/clock-in', [AttendanceController::class,'clockIn']);
-Route::put('attendance/clock-out/{attendance_id}', [AttendanceController::class,'clockOutByAttendanceId']);
-Route::put('attendance/clock-out', [AttendanceController::class,'clockOutByEmployee']); // body: employee_id
-Route::get('attendance/today/{employee_id}', [AttendanceController::class,'todayAttendance']);
-Route::get('attendance/today/{employee_id}', [AttendanceController::class,'todayAttendance']);
+Route::put('attendance/clock-out', [AttendanceController::class,'clockOutByEmployee']);
+
 // logs
 Route::get('logs', [LogController::class,'index']);
+Route::get('getLogs', [LogController::class,'getLogs']);
