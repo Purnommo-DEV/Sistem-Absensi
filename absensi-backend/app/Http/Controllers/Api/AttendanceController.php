@@ -15,7 +15,10 @@ class AttendanceController extends Controller
 {
     // POST /api/attendance/clock-in
     public function clockIn(Request $r) {
-        $r->validate(['employee_id'=>'required|exists:employee,employee_id','description'=>'nullable|string']);
+        $r->validate([
+            'employee_id'=>'required|exists:employee,employee_id',
+            'description'=>'nullable|string'
+        ]);
 
         $employee = Employee::where('employee_id',$r->employee_id)->firstOrFail();
         $today = Carbon::now()->toDateString();
@@ -77,7 +80,11 @@ class AttendanceController extends Controller
 
     // PUT /api/attendance/clock-out (body: employee_id) - convenience
     public function clockOutByEmployee(Request $r) {
-        $r->validate(['employee_id'=>'required|exists:employee,employee_id','description'=>'nullable|string']);
+        $r->validate([
+            'employee_id'=>'required|exists:employee,employee_id',
+            'description'=>'nullable|string'
+        ]);
+        
         $employee_id = $r->employee_id;
         $today = Carbon::now()->toDateString();
 

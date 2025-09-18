@@ -73,7 +73,7 @@
           "name": "Search Employees",
           "request": {
             "method": "GET",
-            "url": "{{base_url}}/employees/search?query=Budi"
+            "url": "{{base_url}}/employees/search?q=Budi"
           }
         },
         {
@@ -83,7 +83,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Budi Santoso\",\n  \"email\": \"budi@example.com\",\n  \"department_id\": 1\n}"
+              "raw": "{\n  \"employee_id\": \"EMP02110TES\", \n  \"name\": \"Budi Santoso\",\n  \"address\": \"Jl. Tes\",\n  \"departement_id\": 1\n}"
             },
             "url": "{{base_url}}/employees"
           }
@@ -102,7 +102,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Budi Santoso Updated\",\n  \"email\": \"budi.updated@example.com\",\n  \"department_id\": 2\n}"
+              "raw": "{\n  \"employee_id\": \"EMP02110TES\", \n  \"name\": \"Budi Santoso\",\n  \"address\": \"Jl. Tes\",\n  \"departement_id\": 1\n}"
             },
             "url": "{{base_url}}/employees/1"
           }
@@ -126,7 +126,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"employee_id\": 1\n}"
+              "raw": "{\n  \"employee_id\": \"EMP008\" \n}"
             },
             "url": "{{base_url}}/attendance/clock-in"
           }
@@ -138,7 +138,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"employee_id\": 1\n}"
+              "raw": "{\n  \"employee_id\": \"EMP008\" \n}"
             },
             "url": "{{base_url}}/attendance/clock-out"
           }
